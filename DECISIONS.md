@@ -31,3 +31,18 @@ Journal des choix de conception du site vitrine. Chaque entrée donne la date, l
 
 - **Décision** : Utilisation exclusive des libellés et fonctionnalités extraits du code source de l'application.
 - **Raison** : Garantit la cohérence absolue entre le discours marketing et la réalité technique et fonctionnelle de l'application Mon guide.
+
+## 2026-12-14 · agent communication
+
+- **Décision** : Création d'une page d'accueil (textes/accueil.md) présentant la promesse globale et les fonctionnalités principales.
+- **Raison** : Permettre aux visiteurs de comprendre immédiatement l'utilité de l'application avec un ton chaleureux et direct.
+
+## 2026-12-14 · agent communication
+
+- **Décision** : Création d'une page de fonctionnalités (textes/fonctionnalites.md) listant exhaustivement les modules de l'application.
+- **Raison** : Fournir une vision claire et détaillée de chaque outil technique présent dans l'application sans inventer de services non vérifiés.
+
+## 2026-12-14 · agent communication
+
+- **Décision** : Utilisation systématique de l'appel à l'action de référence dans les contenus des pages.
+- **Raison** : Respecter la charte éditoriale et inciter naturellement au téléchargement de l'application.
