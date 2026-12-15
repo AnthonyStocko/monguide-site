@@ -46,3 +46,33 @@ Journal des choix de conception du site vitrine. Chaque entrée donne la date, l
 
 - **Décision** : Utilisation systématique de l'appel à l'action de référence dans les contenus des pages.
 - **Raison** : Respecter la charte éditoriale et inciter naturellement au téléchargement de l'application.
+
+## 2026-12-15 · agent chef
+
+- **Décision** : Le dépôt du site est public.
+- **Raison** : GitHub Pages n'est gratuit que pour un dépôt public ; le dépôt ne contient que le site, ses textes et ses décisions, aucun secret.
+
+## 2026-12-15 · agent chef
+
+- **Décision** : Les pages sont construites à partir de textes/*.md et de CHARTE.md.
+- **Raison** : Une correction des textes par l'agent communication part en ligne sans modification du code.
+
+## 2026-12-15 · agent chef
+
+- **Décision** : Hébergement sur GitHub Pages, déployé par GitHub Actions à chaque fusion sur main.
+- **Raison** : Offre gratuite permanente, sans serveur à entretenir ; le déploiement suit chaque modification.
+
+## 2026-12-15 · agent chef
+
+- **Décision** : Le socle de CI (.github/workflows et lighthouserc.json) est posé par l'agent chef et protégé contre l'agent développeur.
+- **Raison** : La CI arbitre les fusions de l'agent développeur : il ne doit pas pouvoir abaisser les seuils Lighthouse (Performance 90, Accessibilité 95, Bonnes pratiques 90, SEO 95).
+
+## 2026-12-15 · agent chef
+
+- **Décision** : La CI vérifie les liens internes du site construit, pas les liens externes.
+- **Raison** : Un site tiers momentanément injoignable ferait échouer la CI sans faute du site.
+
+## 2026-12-15 · agent chef
+
+- **Décision** : L'adresse publique est contrôlée après chaque déploiement réussi et chaque lundi : réponse HTTP 200, Lighthouse aux mêmes seuils, captures mobile et ordinateur.
+- **Raison** : Vérifier le site réellement servi, et pas seulement sa construction.
