@@ -1,0 +1,18 @@
+---
+// Galerie de captures d'une page (src/lib/captures.mjs) ; rien si la page n'en a pas.
+import Capture from "./Capture.astro";
+import { galerie } from "../lib/captures.mjs";
+
+interface Props {
+  page: string;
+}
+const captures = galerie(Astro.props.page);
+---
+
+{captures.length > 0 && (
+  <ul class="galerie">
+    {captures.map((c) => (
+      <li><Capture id={c.id} /></li>
+    ))}
+  </ul>
+)}

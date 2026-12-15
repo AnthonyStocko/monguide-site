@@ -1,0 +1,20 @@
+---
+// Liens vers l'application (jamais de formulaire) : Google Play pour Android, version web pour iPhone et ordinateur.
+import { GOOGLE_PLAY, VERSION_WEB } from "../lib/application.mjs";
+import Icone from "./Icone.astro";
+---
+
+<ul class="telechargement">
+  <li>
+    <a class="bouton" href={GOOGLE_PLAY}>
+      <Icone nom="telechargement" />
+      <span>Télécharger sur Google Play <span class="bouton__detail">Android</span></span>
+    </a>
+  </li>
+  <li>
+    <a class="bouton bouton--secondaire" href={VERSION_WEB}>
+      <Icone nom="lien" />
+      <span>Ouvrir la version web <span class="bouton__detail">iPhone et ordinateur</span></span>
+    </a>
+  </li>
+</ul>

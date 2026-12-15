@@ -1,0 +1,33 @@
+---
+// Une capture de l'application dans un cadre de téléphone, avec sa légende (src/lib/captures.mjs).
+// Taille fixée (540 × 960) : pas de décalage de mise en page au chargement ; chargement différé hors de l'en-tête.
+import { CAPTURES, HAUTEUR_CAPTURE, LARGEUR_CAPTURE } from "../lib/captures.mjs";
+import { lien } from "../lib/lien.mjs";
+
+interface Props {
+  id: string;
+  prioritaire?: boolean;
+  classe?: string;
+}
+const { id, prioritaire = false, classe } = Astro.props;
+const capture = CAPTURES[id];
+if (!capture) throw new Error(`Capture inconnue : ${id} (voir src/lib/captures.mjs).`);
+---
+
+<figure class:list={["telephone", classe]}>
+  <div class="telephone__cadre">
+    <img
+      src={lien(`captures/${id}.jpg`)}
+      alt={capture.alt}
+      width={LARGEUR_CAPTURE}
+      height={HAUTEUR_CAPTURE}
+      loading={prioritaire ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority={prioritaire ? "high" : undefined}
+    />
+  </div>
+  <figcaption>
+    {capture.legende}
+    {capture.credit && <span class="telephone__credit">{capture.credit}</span>}
+  </figcaption>
+</figure>

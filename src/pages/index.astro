@@ -1,0 +1,65 @@
+---
+// Accueil : textes/accueil.md (titre en h1) avec les liens de téléchargement et une capture de l'application, puis
+// chaque texte-section par ordre croissant (titre en h2), la galerie de captures et l'appel final.
+// Identifiants préfixés (« section-… », « titre-… ») : ils ne heurtent pas les ancres des intertitres Markdown ;
+// galerie et appel final ont leurs propres préfixes (« galerie », « appel-… ») : aucun texte ne peut les prendre.
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Appel from "../components/Appel.astro";
+import Capture from "../components/Capture.astro";
+import Galerie from "../components/Galerie.astro";
+import Telechargement from "../components/Telechargement.astro";
+import { CAPTURE_BANDEAU } from "../lib/captures.mjs";
+import { lien } from "../lib/lien.mjs";
+import { lireSite } from "../lib/site.mjs";
+
+const { accueil, sections, pages, nom } = await lireSite();
+const { Content: Introduction } = await render(accueil);
+const rendus = await Promise.all(sections.map(async (s) => ({ s, Content: (await render(s)).Content })));
+---
+
+<Base titre={accueil.data.titre} description={accueil.data.description}>
+  <section class="bandeau" aria-labelledby="titre-accueil">
+    <!-- Itinéraire décoratif original : étapes aux couleurs des groupes de la carte de l'application. -->
+    <svg class="bandeau__decor" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+      <path d="M20 330C110 300 120 210 210 200S330 250 380 170 470 60 540 40" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"></path>
+      <circle cx="20" cy="330" r="12" fill="#b45309"></circle>
+      <circle cx="210" cy="200" r="11" fill="#0369a1"></circle>
+      <circle cx="380" cy="170" r="11" fill="#047857"></circle>
+      <circle cx="455" cy="88" r="9" fill="#6d28d9"></circle>
+      <path d="M540 8c-17 0-30 13-30 29 0 22 30 50 30 50s30-28 30-50c0-16-13-29-30-29z" fill="#059669"></path>
+      <circle cx="540" cy="37" r="11" fill="#faebd0"></circle>
+    </svg>
+    <div class="conteneur bandeau__grille">
+      <div class="bandeau__texte">
+        <h1 id="titre-accueil">{accueil.data.titre}</h1>
+        <Introduction />
+        <Telechargement />
+      </div>
+      <Capture id={CAPTURE_BANDEAU} prioritaire classe="bandeau__visuel" />
+    </div>
+  </section>
+  {rendus.map(({ s, Content }) => (
+    <section class="section" id={`section-${s.id}`} aria-labelledby={`titre-${s.id}`}>
+      <div class="conteneur texte">
+        <h2 id={`titre-${s.id}`}>{s.data.titre}</h2>
+        <Content />
+      </div>
+    </section>
+  ))}
+  <section class="section" id="galerie" aria-labelledby="galerie-titre">
+    <div class="conteneur">
+      <h2 id="galerie-titre">{nom} en images</h2>
+      <p class="intro-section">De vraies captures de l'application, de la création du séjour à la carte des étapes.</p>
+      <Galerie page="accueil" />
+      {pages.length > 0 && (
+        <ul class="pied__liens">
+          {pages.map((p) => (
+            <li><a href={lien(`${p.id}/`)}>{p.data.titre}</a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <Appel />
+</Base>
