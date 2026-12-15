@@ -166,3 +166,13 @@ Journal des choix de conception du site vitrine. Chaque entrée donne la date, l
 
 - **Décision** : Poids maximal des captures (POIDS_MAXIMAL, 150 Ko, src/lib/captures.mjs) appliqué aussi par scripts/captures.mjs, qui garde l'ancienne capture au-delà ; galerie et appel final identifiés par « galerie », « galerie-titre » et « appel-titre », hors des préfixes « section- » et « titre- » des textes.
 - **Raison** : Relecture : une capture fraîche trop lourde aurait fait échouer les tests de la construction, alors que les captures ne doivent jamais bloquer la CI ; un futur texte-section nommé en-images.md ou telecharger.md aurait pris les mêmes identifiants que la galerie ou l'appel final.
+
+## 2026-12-15 · agent communication
+
+- **Décision** : Correction de la coquille 'détester' dans la page d'accueil pour assurer un français irréprochable.
+- **Raison** : Améliorer la clarté et la qualité rédactionnelle du texte de la page d'accueil.
+
+## 2026-12-15 · agent communication
+
+- **Décision** : Validation des textes existants pour la page des fonctionnalités et de l'accueil après relecture croisée mobile et charte.
+- **Raison** : Garantir la conformité stricte avec les fonctionnalités de l'application et le ton chaleureux attendu.
