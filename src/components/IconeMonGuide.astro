@@ -1,0 +1,19 @@
+---
+// Icône de l'application Mon guide (repère vert, paysage et soleil), reprise de assets/brand/icon.svg du dépôt
+// Monguide ; décorative : le nom du site, écrit à côté, porte le sens.
+interface Props {
+  classe?: string;
+}
+const { classe } = Astro.props;
+---
+
+<svg class={classe} viewBox="200 120 624 790" width="34" height="43" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="icone-mon-guide-fenetre"><circle cx="512" cy="430" r="205"></circle></clipPath>
+  </defs>
+  <path d="M512 900C430 780 212 610 212 430A300 300 0 1 1 812 430C812 610 594 780 512 900Z" fill="#059669"></path>
+  <circle cx="512" cy="430" r="205" fill="#FAEBD0"></circle>
+  <circle cx="585" cy="365" r="50" fill="#D9A441"></circle>
+  <path d="M290 500C370 420 455 425 535 470C600 425 680 420 740 455L740 660L290 660Z" fill="#059669" clip-path="url(#icone-mon-guide-fenetre)"></path>
+  <path d="M290 560C380 490 500 510 590 560C650 530 700 530 740 545L740 660L290 660Z" fill="#047857" clip-path="url(#icone-mon-guide-fenetre)"></path>
+</svg>

@@ -76,3 +76,93 @@ Journal des choix de conception du site vitrine. Chaque entrée donne la date, l
 
 - **Décision** : L'adresse publique est contrôlée après chaque déploiement réussi et chaque lundi : réponse HTTP 200, Lighthouse aux mêmes seuils, captures mobile et ordinateur.
 - **Raison** : Vérifier le site réellement servi, et pas seulement sa construction.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Le site reprend tout le gabarit site-template (commit e4573db) sauf .git, .github/ et lighthouserc.json ; CHARTE.md, textes/ et DECISIONS.md du site sont gardés tels quels ; CREDITS.md, absent du site, est repris du gabarit puis complété ; le dossier exemple/ est gardé.
+- **Raison** : Demande d'Anthony ; le socle de CI est protégé ; exemple/ sert les tests du gabarit et ne s'affiche jamais tant que textes/ et CHARTE.md existent.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Front matter ajouté à textes/accueil.md (titre, description, ordre 0, nom « Mon guide », contact mailto, contact_libelle) et à textes/fonctionnalites.md (titre, menu « Fonctionnalités », description, ordre 10, page: true) ; le texte de l'agent communication n'est pas modifié, coquille comprise (« vous détester » dans accueil.md, à corriger par l'agent communication).
+- **Raison** : Le gabarit exige titre et description ; la demande interdit de réécrire les textes et n'autorise que l'adaptation du front matter. Les titres reprennent mot pour mot le « # » de chaque texte, les descriptions des phrases des textes.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : fonctionnalites.md devient une page à part entière (/fonctionnalites/) et non une section de l'accueil.
+- **Raison** : Ses intertitres sont en « ## » : en section (titre h2), ils seraient au même niveau que son titre ; en page (titre h1), la hiérarchie est juste sans toucher au texte.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Extension Markdown sansTitreEnDouble (src/lib/titre-markdown.mjs) : un h1 placé au premier niveau d'un texte et identique à son « titre » est retiré au rendu ; tout autre h1 reste.
+- **Raison** : Les textes commencent par « # Leur titre », déjà écrit par la mise en page à partir du front matter : deux h1 par page, refusés par les tests et pénalisés par l'accessibilité. Retirer ce seul doublon exact affiche le texte sans le réécrire.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Champ facultatif « menu » dans le front matter : libellé court d'une page dans la navigation (sinon son titre).
+- **Raison** : « Toutes les fonctionnalités de Mon guide » est trop long pour la navigation sur mobile ; le titre reste celui du texte.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Identité visuelle de l'application (dépôt Monguide, docs/design-system.md et src/index.css) posée comme valeurs par défaut de src/styles/global.css : fond sable #f7f3ec, surface blanche, texte #0f172a et #57534e, boutons #047857 (survol #065f46), liens et focus #0369a1, bordures #e7e0d4 ; couleurs des groupes de CHARTE.md réservées au décor de l'accueil.
+- **Raison** : CHARTE.md ne déclare aucune variable CSS : sans cela le site garderait la palette neutre du gabarit. Ces couples sont ceux dont l'application vérifie déjà le contraste (WCAG AA) ; une charte qui déclarerait des variables les remplacerait toujours.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Polices de l'application : Fraunces 600 (titres, @fontsource/fraunces, sans graisse simulée) et Inter variable (texte, @fontsource-variable/inter), auto-hébergées et préchargées (sous-ensemble latin) ; Atkinson Hyperlegible du gabarit retirée.
+- **Raison** : Reprendre les typographies de l'application, sous licence SIL OFL 1.1 comme le demande CHARTE.md, sans ressource tierce ; le préchargement évite le décalage de mise en page.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Icône de l'application (repère vert, paysage, soleil) reprise du dépôt Monguide pour public/favicon.svg et l'en-tête (composant IconeMonGuide, décoratif, à côté du nom « Mon guide »).
+- **Raison** : La demande impose l'icône de l'application ; une icône SVG déclarée évite la requête /favicon.ico.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Visuels : uniquement de vraies captures de l'application, en JPEG 540 × 960 (qualité 80) dans des cadres de téléphone, décrites dans src/lib/captures.mjs ; aucune illustration ni photo tierce.
+- **Raison** : Les captures sont la priorité de la demande et existent ; elles montrent des fonctionnalités réelles, à leur vraie apparence.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Script npm « captures » (scripts/captures.mjs, Playwright 1.66.0 en dépendance de développement) sur la version web publique https://monguide.mgapp.workers.dev/ : trois écrans d'accueil et étape 1 du formulaire « Créer », contexte neuf par écran, animations coupées, texte attendu vérifié avant chaque capture ; navigateur installé par le script (avec --with-deps en CI) ; tout échec saute la capture, garde la version versionnée et ne fait pas échouer la CI.
+- **Raison** : L'application est accessible sans compte ni secret ; ces écrans ne demandent rien au serveur de l'application au-delà du chargement de la page. Le site publié suit ainsi l'application, sans qu'une panne de celle-ci bloque une fusion.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Captures du planning, de la pause gourmande, du profil d'exploration et de la carte reprises de la fiche Google Play (dépôt Monguide, assets/store/screenshots/fr/, commit af772df), réduites une fois en JPEG et versionnées ; les captures 1-accueil et 2-planning de la fiche ne sont pas reprises.
+- **Raison** : Montrer un séjour généré demanderait de lancer une génération sur le serveur de l'application à chaque CI ; les captures de la fiche sont de vraies captures d'un séjour réel. Les deux écartées contiennent une photo Wikimedia Commons dont l'auteur et la licence ne sont pas connus ici : pas de photo sans crédit.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Attribution « Fond de carte © contributeurs d'OpenStreetMap » sous la capture de la carte et dans CREDITS.md.
+- **Raison** : Licence ODbL des données OpenStreetMap affichées dans cette capture.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Liens de téléchargement en boutons (en-tête de l'accueil et appel final de chaque page de texte) : « Télécharger sur Google Play » (Android) et « Ouvrir la version web » (iPhone et ordinateur), adresses de src/lib/application.mjs reprises de la rubrique public de rules.js (dépôt Monguide) ; lien Google Play sans paramètre utm ni referrer.
+- **Raison** : Les textes appellent à télécharger l'application ; les deux adresses sont publiques et vérifiées (réponse 200 le 15 décembre 2026). Sans paramètre de campagne, le site ne transmet aucune information de suivi.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Contact : lien mailto:monguide.app@outlook.com (contactEmail de l'application), libellé « Écrire à Mon guide » ; pas de lien Instagram.
+- **Raison** : Aucune adresse du compte Instagram de Mon guide n'est connue dans le dépôt Monguide : un lien deviné pourrait mener ailleurs. L'adresse électronique est déjà publique (fiche Play Store, pages de l'application). À remplacer par l'Instagram dès que son adresse est connue (champ contact d'accueil.md).
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Seuls textes ajoutés par l'agent développeur : titres de galerie (« Mon guide en images », « En images »), une phrase d'introduction de la galerie, l'appel final « Téléchargez Mon guide » et sa phrase, libellés des boutons, légendes et textes alternatifs des captures (libellés de l'application).
+- **Raison** : Indispensables à la mise en page et à l'accessibilité ; ils restent factuels, sans chiffre, avis ni superlatif, au vouvoiement de la charte.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Galerie de captures en deux colonnes sur mobile, quatre sur ordinateur ; seule l'image de l'en-tête de l'accueil est chargée en priorité, les autres en différé avec largeur et hauteur fixées ; itinéraire décoratif SVG original masqué sur mobile.
+- **Raison** : Tenir Performance 90 (mesuré localement : 99 à 100 sur les cinq pages) sans décalage de mise en page ; sur mobile, le décor passait sous le texte.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Nouveaux tests : extension titre-markdown, captures (fichiers JPEG 540 × 960 de moins de 150 Ko, texte alternatif, galeries, concordance avec le script, adresses sans suivi) et site construit (un seul h1 issu du titre, intertitres des textes, liens de téléchargement et de contact, captures servies à taille fixée).
+- **Raison** : npm run build lance les tests : ils protègent l'affichage des textes et des captures à chaque pull request, y compris après une mise à jour des captures par la CI.
+
+## 2026-12-15 · agent développeur
+
+- **Décision** : Poids maximal des captures (POIDS_MAXIMAL, 150 Ko, src/lib/captures.mjs) appliqué aussi par scripts/captures.mjs, qui garde l'ancienne capture au-delà ; galerie et appel final identifiés par « galerie », « galerie-titre » et « appel-titre », hors des préfixes « section- » et « titre- » des textes.
+- **Raison** : Relecture : une capture fraîche trop lourde aurait fait échouer les tests de la construction, alors que les captures ne doivent jamais bloquer la CI ; un futur texte-section nommé en-images.md ou telecharger.md aurait pris les mêmes identifiants que la galerie ou l'appel final.

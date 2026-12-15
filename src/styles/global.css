@@ -1,0 +1,547 @@
+/*
+  Seul fichier de styles du site, mobile d'abord.
+  Palette et typographies : variables ci-dessous, reprises du design system « Carnet de voyage » de l'application
+  Mon guide (src/index.css et docs/design-system.md du dépôt Monguide). Les déclarations « --nom: valeur; » de
+  CHARTE.md les remplacent à la construction (voir astro.config.mjs) ; la charte actuelle n'en déclare pas.
+  Polices de l'application, auto-hébergées par leurs paquets @fontsource (SIL OFL 1.1, voir CREDITS.md) :
+  Fraunces 600 pour les titres, Inter (variable) pour le texte.
+*/
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource-variable/inter/wght.css";
+
+:root {
+  /* Palette (contrastes WCAG AA vérifiés dans l'application : texte 4,5:1 sur fond et surface, focus 3:1) */
+  --couleur-fond: #f7f3ec;          /* canvas, sable : texte 16,1:1 */
+  --couleur-surface: #ffffff;       /* surface : sections alternées, en-tête */
+  --couleur-sable: #f1ebe0;         /* subtle : pied de page, cadres */
+  --couleur-texte: #0f172a;         /* ink */
+  --couleur-texte-doux: #57534e;    /* ink-muted : 6,9:1 sur le sable */
+  --couleur-accent: #047857;        /* primary-strong : boutons (blanc dessus 5,5:1), texte vert 5,0:1 sur le sable */
+  --couleur-accent-survol: #065f46; /* primary-hover */
+  --couleur-sur-accent: #ffffff;
+  --couleur-lien: #0369a1;          /* secondary-strong : liens, 5,4:1 sur le sable */
+  --couleur-focus: #0369a1;         /* focus de l'application */
+  --couleur-bordure: #e7e0d4;       /* line, décoratif */
+  --couleur-vert: #059669;          /* primary, non textuel (icône, décors) */
+  --couleur-or: #d9a441;            /* accent-gold, non textuel */
+  --couleur-rouille: #b45309;       /* accent-rust (Gastronomie) */
+  --couleur-culture: #0369a1;
+  --couleur-patrimoine: #6d28d9;
+  --couleur-perso: #be185d;
+
+  /* Typographies */
+  --police-texte: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-titres: "Fraunces", Georgia, "Times New Roman", serif;
+  --taille-texte: 1.0625rem;
+  --interligne: 1.6;
+
+  /* Mise en page */
+  --largeur-texte: 42rem;
+  --largeur-site: 72rem;
+  --marge: 1.25rem;
+  --rayon: 0.875rem;
+  --rayon-carte: 1.25rem;
+  --ombre: 0 2px 4px rgb(87 60 20 / 0.06), 0 8px 20px rgb(87 60 20 / 0.1);
+  --ombre-forte: 0 4px 8px rgb(87 60 20 / 0.08), 0 16px 40px rgb(87 60 20 / 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne);
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Fraunces n'est chargée qu'en graisse 600 : jamais de graisse simulée. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 1.6em 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.1rem);
+  margin-top: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+strong {
+  font-weight: 700;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  display: block;
+  border-radius: var(--rayon);
+}
+
+a {
+  color: var(--couleur-lien);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Lien d'évitement : hors écran, visible au clavier */
+.evitement {
+  position: absolute;
+  left: var(--marge);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--couleur-accent);
+  color: var(--couleur-sur-accent);
+  border-radius: var(--rayon);
+  font-weight: 700;
+}
+
+.evitement:focus {
+  top: 0.75rem;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  padding: 0 var(--marge);
+}
+
+.texte {
+  max-width: calc(var(--largeur-texte) + 2 * var(--marge));
+}
+
+/* En-tête */
+.entete {
+  background: var(--couleur-surface);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.entete__interieur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.entete__nom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-family: var(--police-titres);
+  font-size: 1.45rem;
+  font-weight: 600;
+  font-synthesis: none;
+  color: var(--couleur-texte);
+  text-decoration: none;
+}
+
+.entete__icone {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+}
+
+.navigation,
+.pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a,
+.pied__liens a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+.navigation a {
+  color: var(--couleur-texte);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  text-decoration: underline;
+}
+
+.navigation a[aria-current="page"] {
+  color: var(--couleur-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.16em;
+}
+
+/* Contenu */
+.bandeau {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 0 2.5rem;
+}
+
+.bandeau__grille {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.bandeau__texte p {
+  color: var(--couleur-texte-doux);
+}
+
+.bandeau__texte > p:first-of-type {
+  font-size: 1.15em;
+}
+
+.bandeau__texte h2 {
+  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.7rem);
+}
+
+/* Itinéraire décoratif (SVG original) derrière l'en-tête de l'accueil */
+.bandeau__decor {
+  position: absolute;
+  inset: auto -4rem -2rem auto;
+  width: min(34rem, 90vw);
+  display: none;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.section {
+  padding: 2.5rem 0;
+}
+
+.section:nth-of-type(even) {
+  background: var(--couleur-surface);
+}
+
+.texte img {
+  margin: 1.5rem 0;
+}
+
+.texte li + li {
+  margin-top: 0.35em;
+}
+
+.intro-section {
+  color: var(--couleur-texte-doux);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--couleur-accent);
+  color: var(--couleur-texte-doux);
+}
+
+/* Boutons de téléchargement (liens) */
+.telechargement {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  background: var(--couleur-accent);
+  color: var(--couleur-sur-accent);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: var(--ombre);
+}
+
+.bouton:hover {
+  background: var(--couleur-accent-survol);
+  border-color: var(--couleur-accent-survol);
+}
+
+.bouton--secondaire {
+  background: var(--couleur-surface);
+  border-color: var(--couleur-lien);
+  color: var(--couleur-lien);
+  box-shadow: none;
+}
+
+.bouton--secondaire:hover {
+  background: #e0f2fe;
+  border-color: var(--couleur-lien);
+}
+
+.bouton__detail {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+/* Captures de l'application, dans un cadre de téléphone */
+.telephone {
+  margin: 0;
+}
+
+.telephone__cadre {
+  padding: 0.45rem;
+  background: var(--couleur-texte);
+  border-radius: 1.9rem;
+  box-shadow: var(--ombre-forte);
+}
+
+.telephone img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  margin: 0;
+  border-radius: 1.5rem;
+  background: var(--couleur-fond);
+}
+
+.telephone figcaption {
+  margin-top: 0.85rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.telephone__credit {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--couleur-texte-doux);
+}
+
+.bandeau__visuel {
+  justify-self: center;
+  width: min(17rem, 78vw);
+}
+
+.galerie {
+  display: grid;
+  /* Deux colonnes dès le mobile, quatre sur ordinateur. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galerie > li {
+  justify-self: center;
+  width: 100%;
+  max-width: 16rem;
+}
+
+/* Appel final : téléchargement */
+.appel {
+  padding: 3rem 0;
+  background: var(--couleur-accent);
+  color: var(--couleur-sur-accent);
+}
+
+.appel a:not(.bouton) {
+  color: inherit;
+}
+
+.appel h2 {
+  margin-top: 0;
+}
+
+.appel p {
+  max-width: var(--largeur-texte);
+}
+
+.appel .bouton {
+  background: var(--couleur-surface);
+  border-color: var(--couleur-surface);
+  color: var(--couleur-accent);
+}
+
+.appel .bouton:hover {
+  background: #e6f4ec;
+  border-color: #e6f4ec;
+}
+
+.appel .bouton--secondaire {
+  background: transparent;
+  border-color: var(--couleur-surface);
+  color: var(--couleur-sur-accent);
+}
+
+.appel .bouton--secondaire:hover {
+  background: var(--couleur-accent-survol);
+}
+
+.appel :focus-visible {
+  outline-color: var(--couleur-surface);
+}
+
+/* Contact */
+.lien-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  background: var(--couleur-accent);
+  color: var(--couleur-sur-accent);
+  border-radius: var(--rayon);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lien-contact:hover {
+  background: var(--couleur-accent-survol);
+}
+
+.icone {
+  flex: none;
+}
+
+/* Pied de page */
+.pied {
+  border-top: 1px solid var(--couleur-bordure);
+  background: var(--couleur-sable);
+  font-size: 0.95rem;
+}
+
+.pied__interieur {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.pied__note {
+  margin: 0;
+  color: var(--couleur-texte-doux);
+}
+
+/* Écrans plus larges */
+@media (min-width: 48em) {
+  :root {
+    --marge: 2rem;
+  }
+
+  .bandeau {
+    padding: 4rem 0 4rem;
+  }
+
+  .bandeau__grille {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .bandeau__visuel {
+    width: min(18rem, 100%);
+  }
+
+  .bandeau__decor {
+    display: block;
+  }
+
+  .galerie {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 2rem 1.75rem;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .pied__interieur {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Défilement doux seulement si la personne n'a pas demandé moins d'animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

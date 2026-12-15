@@ -1,3 +1,11 @@
+---
+titre: Toutes les fonctionnalités de Mon guide
+menu: Fonctionnalités
+description: Planification, séjours générés jour par jour, carte interactive, favoris, séjour partagé, export PDF, lien Tricount, relecture par l'assistant IA et planning réajusté.
+ordre: 10
+page: true
+---
+
 # Toutes les fonctionnalités de Mon guide
 
 ## Organisez sans effort
