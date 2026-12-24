@@ -141,3 +141,22 @@ test("Mon guide : textes affichés sans titre en double, captures et liens de t�
   }
   assert.equal((accueil.match(/fetchpriority="high"/g) || []).length, 1, "une seule image prioritaire");
 });
+
+test("Nouveautés : page dans la navigation et le plan du site, versions de la plus récente à la plus ancienne", { skip: sansDist }, () => {
+  const html = lire("nouveautes/index.html");
+  assert.match(html, /<h1>Les nouveautés de Mon guide<\/h1>/);
+  assert.match(html, new RegExp(`href="${BASE}nouveautes/" aria-current="page">Nouveautés</a>`));
+  // L'accueil y mène par la navigation et la liste des pages sous la galerie (un texte peut ajouter d'autres liens).
+  assert.ok(attributs(lire("index.html"), "href").filter((h) => h === `${BASE}nouveautes/`).length >= 2, "liens de l'accueil");
+  assert.ok(lire("sitemap-0.xml").includes(`${BASE}nouveautes/</loc>`), "plan du site");
+  const intertitres = [...html.matchAll(/<h2[^>]*>(Version [^<]*)<\/h2>/g)].map((m) => m[1]);
+  assert.ok(intertitres.length > 0, "au moins une version");
+  const versions = intertitres.map((t) => {
+    const m = t.match(/^Version (\d+)\.(\d+)\.(\d+) \(\p{L}+ \d{4}\)$/u);
+    assert.ok(m, `intertitre « ${t} » : « Version x.y.z (mois année) » attendu`);
+    return m.slice(1, 4).map(Number);
+  });
+  const attendu = [...versions].sort((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2]);
+  assert.deepEqual(versions, attendu);
+  assert.equal(new Set(intertitres).size, intertitres.length, "version en double");
+});
