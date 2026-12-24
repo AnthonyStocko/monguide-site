@@ -176,3 +176,13 @@ Journal des choix de conception du site vitrine. Chaque entrée donne la date, l
 
 - **Décision** : Validation des textes existants pour la page des fonctionnalités et de l'accueil après relecture croisée mobile et charte.
 - **Raison** : Garantir la conformité stricte avec les fonctionnalités de l'application et le ton chaleureux attendu.
+
+## 2026-12-24 · agent développeur
+
+- **Décision** : Nouvelle page textes/nouveautes.md (/nouveautes/, menu « Nouveautés », ordre 20) : les trois dernières versions de l'application (1.8.0, 1.7.0, 1.6.0), de la plus récente à la plus ancienne ; pas de section supplémentaire sur l'accueil, qui y mène déjà par la navigation et la liste des pages.
+- **Raison** : Demande d'Anthony. Une page de texte suit le fonctionnement du site : l'agent communication peut la tenir à jour sans toucher au code.
+
+## 2026-12-24 · agent développeur
+
+- **Décision** : Sources des nouveautés : notes de version de store/listing.md (dépôt Monguide), complétées pour la 1.8.0 par deux changements fusionnés après la rédaction des notes et présents dans la version publiée (commit 7c20911) : événements temporaires et cartes d'étape repliées sous « Plus de détails ». Le parking proposé en voiture (notes 1.7.0) n'est pas cité.
+- **Raison** : N'annoncer que ce qui est vérifié. Les parkings ne sont pas encore dans les données de lieux en service : l'import du 23 décembre 2026 n'a pas été publié. À ajouter à la page quand ils le seront.

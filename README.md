@@ -11,6 +11,10 @@ accessible (WCAG 2.1 AA), sans cookie, sans traceur, sans ressource tierce ni se
 - **Accueil** (`textes/accueil.md`) : promesse, liens de téléchargement (Google Play pour Android, version web pour
   iPhone et ordinateur), capture de l'application, galerie « Mon guide en images », appel final.
 - **Fonctionnalités** (`textes/fonctionnalites.md`, `page: true`) : liste des fonctionnalités, galerie, appel final.
+- **Nouveautés** (`textes/nouveautes.md`, `page: true`) : derniers changements de l'application, un intertitre
+  `## Version x.y.z (mois année)` par version, la plus récente en premier (format et ordre vérifiés par les tests :
+  un écart arrête la construction). À compléter à la main à chaque version publiée, d'après les notes de version de
+  `store/listing.md` (dépôt Monguide).
 - **Mentions légales**, **confidentialité**, **404**, `sitemap.xml`, `robots.txt` (pages fixes du gabarit).
 - Contact : lien `mailto:` vers l'adresse publique de l'application (`contact` d'`accueil.md`), jamais de formulaire.
 
